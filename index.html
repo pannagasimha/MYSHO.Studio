@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mysho Studio · Launch films and motion design</title>
+<meta name="description" content="Mysho Studio makes launch films, product motion and social cut-downs for software teams, and builds Mysho Toolkit for After Effects.">
+<meta property="og:title" content="Mysho Studio · Launch films and motion design">
+<meta property="og:description" content="Story, motion, sound and colour for software products, made in one studio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A3BFF'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, specific; an editor talking to a product team.
+   IDEA: the page behaves like an edit suite: nav is a timeline of clips, work is an edit decision list.
+   PICTURE: a program monitor on a chroma-key blue field; timecode runs once to 03:07 while a product card eases in.
+   COLOUR and TYPE: chroma-key blue field, white paper, ink, one tally-red dot. Archivo at two widths: expanded for titles, normal for text.
+   LAYOUT: monitor full width, timeline under it, title below; then full-width bands, content to 1240px, left-aligned. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#070b1d);--ink:light-dark(#0d1020,#eef0f8);--soft:light-dark(#4a5068,#a9afc6);
+  --line:light-dark(#d8dbe6,#232a4a);--blue:light-dark(#0a3bff,#3a64ff);--blue-ink:#ffffff;--panel:light-dark(#f2f4fa,#0e1430);
+  --tally:#ff2d2d;--wide:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--wide);font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tally);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,104px) 0}
+h1,h2,h3{font-variation-settings:"wdth" 125;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,64px);max-width:16ch}
+h2{font-size:clamp(28px,3.6vw,44px);max-width:20ch}
+h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:64ch}
+.lede{font-size:19px;color:var(--soft);margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-variation-settings:"wdth" 125;text-decoration:none;font-size:19px;letter-spacing:.02em}
+.mark i{width:14px;height:14px;border-radius:50%;background:var(--tally);box-shadow:0 0 0 4px color-mix(in srgb,var(--tally) 25%,transparent)}
+.top .btn{min-height:44px;padding:0 18px}
+/* monitor */
+.monitor{position:relative;aspect-ratio:16/7;border-radius:18px;overflow:hidden;background:var(--blue)}
+.monitor svg{position:absolute;inset:0;width:100%;height:100%}
+.tc{position:absolute;left:18px;bottom:14px;color:#fff;font-weight:700;font-size:clamp(15px,2vw,22px);font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:8px}
+.rec{position:absolute;right:18px;top:16px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:14px}
+.rec b{width:10px;height:10px;border-radius:50%;background:var(--tally)}
+/* timeline nav */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:18px}
+.ruler{position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25px)}
+.clip{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.playhead{position:absolute;top:0;bottom:-6px;width:2px;background:var(--tally);left:0;pointer-events:none}
+.playhead::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:10px solid var(--tally)}
+.hero-text{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding:44px 0 8px}
+.facts{color:var(--soft);font-size:15px;border-left:2px solid var(--blue);padding-left:16px}
+.facts p+p{margin-top:8px}
+/* work list */
+.edl{width:100%;border-collapse:collapse;margin-top:32px}
+.edl th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:0 12px 10px 0;border-bottom:2px solid var(--ink)}
+.edl td{padding:18px 12px 18px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.edl .num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.thumb{position:relative;display:block;width:168px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--blue);color:#fff;text-decoration:none}
+.thumb span{position:absolute;inset:auto 10px 8px 10px;font-weight:700;font-size:13px;line-height:1.2}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;border:9px solid transparent;border-left:15px solid #fff;margin-left:6px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);margin-top:6px}
+.note{margin-top:18px;color:var(--soft);font-size:15px}
+/* services */
+.blueband{background:var(--blue);color:#fff}
+.blueband .lede,.blueband .note{color:rgba(255,255,255,.82)}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:36px;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.28);border-radius:14px;overflow:hidden}
+.offer{background:var(--blue);padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.offer .price{font-size:30px;font-weight:800;font-variation-settings:"wdth" 125;white-space:nowrap}
+.offer .price small{font-size:15px;font-weight:600}
+.offer ul{margin:0;padding-left:18px;font-size:15px;color:rgba(255,255,255,.88)}
+.offer li+li{margin-top:4px}
+.blueband .btn{border-color:#fff}.blueband .btn.solid{background:#fff;color:#0a3bff}
+/* toolkit */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.panel{background:#1c1f2b;border-radius:14px;padding:16px;color:#e9ebf3;box-shadow:0 30px 60px -30px rgba(10,20,80,.45)}
+.panel .bar{display:flex;justify-content:space-between;font-size:13px;color:#9aa1bb;padding-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs b{font-size:13px;padding:6px 10px;border-radius:6px;background:#2a2e3e}.tabs b:first-child{background:#0a3bff}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pre{background:#262a39;border-radius:8px;padding:10px;font-size:13px}
+.pre svg{display:block;width:100%;height:44px;margin-bottom:6px}
+.feat{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.feat li{padding-left:22px;position:relative}.feat li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--blue)}
+/* process */
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);padding:20px 16px;border-top:4px solid var(--blue)}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:28px;color:var(--blue);font-variation-settings:"wdth" 125}
+.steps b{display:block;margin:6px 0 4px}
+.steps span{font-size:15px;color:var(--soft)}
+/* studio + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.direct{margin-top:26px;display:grid;gap:10px}
+.direct div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.copy{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+#sent{display:none;background:var(--panel);border-radius:10px;padding:14px;font-size:15px}
+#sent pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:980px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero-text,.kit,.two{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor{aspect-ratio:4/3}}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}
+  .edl thead{display:none}.edl tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .edl td{border:0;padding:0}.edl td:first-child{grid-row:span 3}.thumb{width:120px}.top .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="mark" href="#top" id="top"><i aria-hidden="true"></i>MYSHO.STUDIO</a>
+    <a class="btn solid" href="#contact">Start a project</a>
+  </div>
+
+  <div class="monitor" role="img" aria-label="A product card easing into frame over rippling rings on a blue field">
+    <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebff"/></linearGradient>
+      </defs>
+      <circle cx="1060" cy="350" r="520" fill="url(#glow)"/>
+      <g fill="none" stroke="#fff" id="rings">
+        <circle cx="1060" cy="350" r="120" stroke-opacity=".55" stroke-width="3"/>
+        <circle cx="1060" cy="350" r="210" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="1060" cy="350" r="310" stroke-opacity=".22" stroke-width="2"/>
+        <circle cx="1060" cy="350" r="420" stroke-opacity=".12" stroke-width="2"/>
+      </g>
+      <g id="cardg">
+        <rect x="830" y="230" width="460" height="250" rx="22" fill="#00104d" opacity=".35" transform="translate(10 18)"/>
+        <rect x="830" y="230" width="460" height="250" rx="22" fill="url(#card)"/>
+        <circle cx="880" cy="282" r="16" fill="#0a3bff"/>
+        <rect x="910" y="272" width="150" height="10" rx="5" fill="#0d1020" opacity=".8"/>
+        <rect x="910" y="290" width="96" height="8" rx="4" fill="#0d1020" opacity=".35"/>
+        <rect x="862" y="330" width="396" height="14" rx="7" fill="#0a3bff" opacity=".14"/>
+        <rect x="862" y="330" width="290" height="14" rx="7" fill="#0a3bff" id="meter"/>
+        <rect x="862" y="372" width="180" height="10" rx="5" fill="#0d1020" opacity=".3"/>
+        <rect x="862" y="394" width="240" height="10" rx="5" fill="#0d1020" opacity=".2"/>
+        <rect x="1140" y="420" width="118" height="36" rx="18" fill="#0d1020"/>
+        <rect x="1160" y="434" width="78" height="8" rx="4" fill="#fff"/>
+      </g>
+      <g fill="#fff" opacity=".9">
+        <rect x="90" y="300" width="360" height="22" rx="11" opacity=".9"/>
+        <rect x="90" y="340" width="250" height="22" rx="11" opacity=".55"/>
+        <rect x="90" y="380" width="300" height="22" rx="11" opacity=".3"/>
+      </g>
+    </svg>
+    <div class="rec"><b></b>Program</div>
+    <div class="tc" id="tc">00:00:00:00</div>
+  </div>
+
+  <nav class="timeline" aria-label="Sections">
+    <div class="ruler" aria-hidden="true"></div>
+    <a class="clip" href="#work">Work</a>
+    <a class="clip" href="#services">Services</a>
+    <a class="clip" href="#toolkit">Mysho Toolkit</a>
+    <a class="clip" href="#process">Process</a>
+    <a class="clip" href="#studio">Studio</a>
+    <a class="clip" href="#contact">Contact</a>
+    <div class="playhead" id="playhead" aria-hidden="true"></div>
+  </nav>
+
+  <div class="hero-text">
+    <div>
+      <h1>Launch films and motion design for software teams.</h1>
+      <p class="lede">Mysho Studio turns a product into 30 to 90 seconds that people understand on the first watch. Story, motion, sound and colour, made in one studio.</p>
+      <div class="btns"><a class="btn blue" href="#contact">Start a project</a><a class="btn" href="https://f.io/RMgElgsp">Watch the showreel</a></div>
+    </div>
+    <div class="facts">
+      <p>Based in Hassan, India, working remotely with teams in the US, UK, Europe and Australia.</p>
+      <p>Your footage in at the end of your day, a cut back by your morning.</p>
+      <p>Edited at 25 fps.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Every piece is labelled for what it is. Concept films are our own ideas, made to show how we think; they were not commissioned.</p>
+  <table class="edl">
+    <thead><tr><th>Clip</th><th>Film</th><th>Length</th><th>Format</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a class="thumb" href="https://youtu.be/OSGIQP0MyHk" aria-label="Watch Lumen AI on YouTube"><span>Lumen AI</span><img src="https://i.ytimg.com/vi/OSGIQP0MyHk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a></td>
+        <td><h3>Lumen AI: SaaS promo</h3><p class="note" style="margin-top:4px">Product motion for an AI tool: interface, type and sound timed to one idea.</p><span class="tag">Concept, not commissioned</span></td>
+        <td class="num">0:15</td><td class="num">16:9</td>
+      </tr>
+      <tr>
+        <td><a class="thumb" href="https://youtu.be/hY6XZIVSI6U" aria-label="Watch the explainer style study on YouTube"><span>Explainer study</span><img src="https://i.ytimg.com/vi/hY6XZIVSI6U/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a></td>
+        <td><h3>Explainer style study</h3><p class="note" style="margin-top:4px">A study of Kurzgesagt's illustrated explainer style: shape language, colour and pacing.</p><span class="tag">Style study, credited to Kurzgesagt</span></td>
+        <td class="num">—</td><td class="num">16:9</td>
+      </tr>
+      <tr>
+        <td><a class="thumb" href="https://f.io/RMgElgsp" aria-label="Watch the showreel on Frame.io"><span>Showreel</span></a></td>
+        <td><h3>Showreel</h3><p class="note" style="margin-top:4px">Editing, motion design and colour across brand, social and documentary work.</p></td>
+        <td class="num">—</td><td class="num">16:9</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">New films are added here as they're finished.</p>
+</div></section>
+
+<section class="band blueband" id="services"><div class="wrap">
+  <h2>What we make</h2>
+  <p class="lede">Every project is quoted in writing after the brief. Two revision rounds are included; 50% to start, 50% on delivery.</p>
+  <div class="offers" id="offers"></div>
+  <p class="note">Need something else, like a YouTube series, a course or a brand refresh in motion? Tell us in the brief.</p>
+</div></section>
+
+<section class="band" id="toolkit"><div class="wrap kit">
+  <div>
+    <h2>Mysho Toolkit for After Effects</h2>
+    <p class="lede">The plugin we use on our own films. It fixes the small problems that come up on every project, from inside one panel.</p>
+    <ul class="feat">
+      <li>Easing, kinetic text and motion transitions as one-click presets</li>
+      <li>Character tools: auto-rig a cut-out character from a PNG, walk and run cycles, a face rig</li>
+      <li>Fix-it tools for the jobs you repeat on every project</li>
+      <li>New presets and features install from inside the panel</li>
+    </ul>
+    <div class="btns">
+      <a class="btn blue gumroad-button" id="buy" href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro" data-gumroad-overlay-checkout="true">Get Toolkit PRO</a>
+      <a class="btn" href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro">See it on Gumroad</a>
+    </div>
+    <p class="note">PRO is a membership billed through Gumroad. Your license key unlocks the full library and settings. Runs in After Effects on Windows.</p>
+  </div>
+  <div class="panel" role="img" aria-label="The Mysho Toolkit panel showing ease, text and transition presets">
+    <div class="bar"><span>Mysho Toolkit</span><span>PRO</span></div>
+    <div class="tabs"><b>Motion</b><b>Character</b><b>Settings</b></div>
+    <div class="presets" id="presets"></div>
+  </div>
+</div></section>
+
+<section class="band" id="process" style="background:var(--panel)"><div class="wrap">
+  <h2>How a film gets made</h2>
+  <ol class="steps">
+    <li><b>Brief</b><span>Who it's for, what they should feel and do, how we'll measure it.</span></li>
+    <li><b>Script and storyboard</b><span>A timed board you approve before anything moves.</span></li>
+    <li><b>Style frames</b><span>Three frames that lock the look.</span></li>
+    <li><b>Animation and edit</b><span>Built in After Effects and Premiere Pro, every layer named and editable.</span></li>
+    <li><b>Sound and colour</b><span>Sound designed in-house, mixed for phones and laptops.</span></li>
+    <li><b>Delivery</b><span>Checked frame by frame, then cut for every platform you need.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="studio"><div class="wrap two">
+  <div>
+    <h2>The studio</h2>
+    <p class="lede">Mysho Studio is led by Simhadri RS (Pannaga Simha), an editor and motion designer with four years of photo, video and post-production work for clients.</p>
+  </div>
+  <div>
+    <p>Direction, editing, motion design and sound design happen in one place, so the story, the timing and the mix are decided together. Every film passes the same quality review before it reaches you: story, typography, animation, sound, accessibility and exact delivery specs.</p>
+    <p style="margin-top:14px">We work in English, Kannada, Hindi and Telugu. Projects run async across time zones, with a written brief and timecoded review notes.</p>
+    <p style="margin-top:14px">Follow new work on Instagram at <a href="https://www.instagram.com/mysho.studio/">@mysho.studio</a>.</p>
+  </div>
+</div></section>
+
+<section class="band" id="contact" style="border-top:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2>Start a project</h2>
+    <p class="lede">Send a short brief. You'll get a written quote once we've read it.</p>
+    <div class="direct">
+      <div><a href="mailto:pannagasimha01@gmail.com">pannagasimha01@gmail.com</a><button class="copy" data-copy="pannagasimha01@gmail.com" type="button">Copy email</button></div>
+      <div><a href="https://wa.me/917483551996">WhatsApp +91 74835 51996</a><button class="copy" data-copy="+91 74835 51996" type="button">Copy number</button></div>
+    </div>
+  </div>
+  <form id="brief">
+    <div class="row">
+      <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
+      <label>What you need<select id="f-type" name="type"></select></label>
+    </div>
+    <label>Deadline<input id="f-date" name="deadline" placeholder="For example: launch on 15 February"></label>
+    <label>The brief<textarea id="f-msg" name="message" required placeholder="What's the product, who is it for, and what should viewers do after watching?"></textarea></label>
+    <button class="btn solid" type="submit" style="justify-self:start;cursor:pointer">Send brief</button>
+    <div id="sent" role="status"><span>Your email app should open with the brief filled in. If it didn't, copy this and send it to pannagasimha01@gmail.com.</span><pre id="sent-text"></pre><button class="copy" type="button" id="copy-brief">Copy brief</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Mysho Studio, Hassan, India.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.instagram.com/mysho.studio/">Instagram</a><a href="https://f.io/RMgElgsp">Showreel</a><a href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro">Mysho Toolkit</a></span></div></footer>
+
+<script>
+{
+  // Packages: prices are proposals awaiting the founder's approval (Notion Decision Log).
+  const OFFERS = [
+    {name:"Product Motion", price:"$750", unit:"", items:["15 to 30 s of product or UI motion","One master and one social cut-down","Two revision rounds"]},
+    {name:"Product Story", price:"$1,500", unit:"", items:["45 to 75 s story-led product film","Script support, style frames, sound design","16:9, 9:16 and 4:5 versions"]},
+    {name:"Flagship Campaign", price:"$3,000", unit:"", items:["60 to 90 s hero launch film","4 to 6 cut-downs for every channel","Full sound design and colour"]},
+    {name:"Agency Partnership", price:"$2,000", unit:"/month", items:["Overflow editing and motion for agencies","A fixed monthly block of hours","Your brand rules, our pipeline"]}
+  ];
+  document.getElementById('offers').innerHTML = OFFERS.map(o =>
+    `<div class="offer"><h3>${o.name}</h3><div class="price">from ${o.price}<small>${o.unit}</small></div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+  const sel = document.getElementById('f-type');
+  sel.innerHTML = OFFERS.map(o=>`<option>${o.name}</option>`).join('') + '<option>Something else</option>';
+
+  // Toolkit panel previews: three ease curves and three text/transition chips.
+  const curves = [["Ease out","M4 40 C 20 4, 40 4, 96 4"],["Overshoot","M4 40 C 30 -10, 60 10, 96 4"],["Snap","M4 40 L 30 40 C 40 4, 60 4, 96 4"],["Type on","M4 30 h14 m6 0 h18 m6 0 h22"],["Wipe","M4 40 L 96 4"],["Bounce in","M4 40 C 30 0, 45 18, 60 8 S 80 6, 96 4"]];
+  document.getElementById('presets').innerHTML = curves.map(c =>
+    `<div class="pre"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="${c[1]}" fill="none" stroke="#5b80ff" stroke-width="3" stroke-linecap="round"/></svg>${c[0]}</div>`).join('');
+
+  // One orchestrated moment: timecode runs to 00:00:03:07 at 25 fps while the card eases in and the playhead travels.
+  const tc = document.getElementById('tc'), card = document.getElementById('cardg'), meter = document.getElementById('meter'), ph = document.getElementById('playhead');
+  const END = 3*25 + 7, fmt = f => { const s = Math.floor(f/25), fr = f%25; return `00:00:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`; };
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  const set = f => { const t = Math.min(f/END,1), e = ease(t);
+    tc.textContent = fmt(f);
+    card.setAttribute('transform', `translate(0 ${(1-e)*140})`); card.style.opacity = Math.min(1, t*2.2);
+    meter.setAttribute('width', 290*e); ph.style.left = `calc(${e*100}% - ${e*2}px)`; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(END);
+  else { let start = null; const step = now => { if (start === null) start = now; const f = Math.min(END, Math.floor((now - start)/40)); set(f); if (f < END) requestAnimationFrame(step); }; set(0); requestAnimationFrame(step); }
+
+  // Copy buttons
+  const copy = async (btn, text) => { try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch(e) { btn.textContent = 'Select and copy'; } };
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b, b.dataset.copy)));
+
+  // Brief form: composes an email; nothing is stored or sent by the page itself.
+  const form = document.getElementById('brief'), out = document.getElementById('sent'), outText = document.getElementById('sent-text');
+  form.addEventListener('submit', ev => { ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nCompany: ${v('f-co')}\nNeed: ${v('f-type')}\nDeadline: ${v('f-date')}\n\n${v('f-msg')}`;
+    outText.textContent = body; out.style.display = 'block';
+    location.href = `mailto:pannagasimha01@gmail.com?subject=${encodeURIComponent('Project brief: ' + (v('f-co') || v('f-name')))}&body=${encodeURIComponent(body)}`; });
+  document.getElementById('copy-brief').addEventListener('click', e => copy(e.currentTarget, outText.textContent));
+}
+</script>
+<script src="https://gumroad.com/js/gumroad.js" async></script>
+</body>
+</html>
