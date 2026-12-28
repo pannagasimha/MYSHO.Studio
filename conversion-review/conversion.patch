@@ -1,0 +1,363 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Mysho Studio · Launch films and motion design</title>
+-<meta name="description" content="Mysho Studio makes launch films, product motion and social cut-downs for software teams, and builds Mysho Toolkit for After Effects.">
++<meta name="description" content="Launch films &amp; motion design for AI, SaaS &amp; ambitious brands. Story, UI animation, sound design and editing, in Bengaluru, India.">
+ <meta property="og:title" content="Mysho Studio · Launch films and motion design">
+ <meta property="og:description" content="Story, motion, sound and colour for software products, made in one studio.">
+ <meta property="og:type" content="website">
+@@ -120,8 +120,31 @@
+ <link rel="stylesheet" href="css/site.css?v=welcome-art">
+ <link rel="stylesheet" href="css/atmos.css?v=monitor-play">
+ <link rel="stylesheet" href="css/screening.css">
++<style>
++.conversion-hero{padding:clamp(36px,6vw,80px) 0 32px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
++.conversion-kicker,.conversion-email,.conversion-story{font-size:13px;letter-spacing:.045em;color:var(--soft)}
++.conversion-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin:18px 0 22px}
++.conversion-hero h1{max-width:19ch;font-size:clamp(34px,4.7vw,65px);line-height:1.04}
++.conversion-cover{display:block;aspect-ratio:16/9;overflow:hidden;text-decoration:none}
++.conversion-cover img{width:100%;height:100%;object-fit:cover;display:block}
++.conversion-email{margin-top:16px;overflow-wrap:anywhere}
++.project-credit{font-size:12px;color:var(--soft);margin-top:8px}
++.project-credit summary{cursor:pointer}
++#client-proof[hidden]{display:none!important}
++#sent{overflow-wrap:anywhere}
++@media(max-width:760px){.conversion-grid{grid-template-columns:minmax(0,1fr)}.conversion-hero h1{font-size:clamp(32px,7.5vw,48px)}}
++</style>
+ </head>
+ <body>
++<header class="conversion-hero" aria-labelledby="studio-headline"><div class="wrap">
++  <p class="conversion-kicker">MYSHO.STUDIO / BENGALURU, INDIA</p>
++  <div class="conversion-grid"><div><h1 id="studio-headline">Launch films &amp; motion design for AI, SaaS &amp; ambitious brands.</h1>
++  <p class="lede">Story, UI animation, sound design, and editing—one studio, async-friendly across US, UK, EU &amp; India.</p>
++  <div class="btns"><a class="btn blue" data-book href="#contact">Book a 15-min call</a><a class="btn" data-film="reel" href="media/studio-reel.mp4">Watch 45s showreel</a></div>
++  <p class="conversion-email">hello@pannagasimha.shop</p></div>
++  <a class="film-cover conversion-cover" data-film="reel" href="media/studio-reel.mp4" aria-label="Watch studio showreel"><img src="media/studio-reel.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"><span class="film-play">Watch showreel ▶</span></a></div>
++  <a class="conversion-story" href="#lens">Explore the Promise storyboard ↓</a>
++</div></header>
+ <section id="lens" class="lens-scene" aria-label="Mysho Studio opening sequence">
+   <a class="ls-skip" href="#work">Skip the intro</a>
+   <div class="lens-stage">
+@@ -161,7 +184,7 @@
+ </nav>
+ <section class="band screening" id="work" tabindex="-1"><div class="wrap">
+   <div class="screening-heading">
+-    <div><p>Animated short · Trailer</p><h1>Promise</h1></div>
++    <div><p>Animated short · Trailer</p><h2>Promise</h2></div>
+     <p class="screening-deck">An Indian animated short about memory, absence and an encounter in the rain.</p>
+   </div>
+   <button class="film-cover promise-cover" type="button" data-film="promise">
+@@ -171,7 +194,7 @@
+   <noscript><p><a href="media/promise-film.mp4">Watch the Promise trailer</a></p></noscript>
+ </div></section>
+ <section class="band" id="selected"><div class="wrap">
+-  <div class="gallery-heading"><h2>Selected work</h2><a href="#showreel">Studio showreel <span aria-hidden="true">↘</span></a></div>
++  <div class="gallery-heading"><h2>Selected Films &amp; Direction</h2><a href="#showreel">Studio showreel <span aria-hidden="true">↘</span></a></div>
+   <div id="projects"><article aria-labelledby="every-frame-title">
+   <div id="every-frame-player">
+     <button class="film-cover" type="button" id="every-frame-play" aria-label="Watch Every Frame Has a Sound">
+@@ -180,10 +203,10 @@
+     </button>
+   </div>
+   <div class="project-caption">
+-    <p class="project-label">SaaS &amp; Tech · Spec commercial · 46s</p>
++    <p class="project-label">SaaS &amp; Tech · 46s</p>
+     <h3 id="every-frame-title">Every Frame Has a Sound</h3>
+     <p>A skateboarder rides through an editing timeline in a short film about how sound gives motion its weight.</p>
+-    <p><small>Independent spec project. Not commissioned by or affiliated with Epidemic Sound.</small></p>
++    <details class="project-credit"><summary>Project credits</summary><small>Independent spec project. Not commissioned by or affiliated with Epidemic Sound.</small></details>
+     <a class="project-outlink" href="https://youtu.be/pqIcvgviFgM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+   </div>
+ </article></div>
+@@ -198,7 +221,7 @@
+ <section class="band" id="studio"><div class="wrap two">
+   <div>
+     <h2>The studio</h2>
+-    <p class="lede">Mysho Studio is led by Simhadri, an editor and motion designer based in Karnataka, India.</p>
++    <p class="lede">Mysho Studio is led by Simhadri, an editor and motion designer based in Bengaluru, India.</p>
+   </div>
+   <div>
+     <p>Direction, editing, motion design and sound design happen in one place, so the story, the timing and the mix are decided together. Every film passes the same quality review before it reaches you: story, typography, animation, sound, accessibility and exact delivery specs.</p>
+@@ -209,21 +232,26 @@
+ 
+ <section class="band blueband" id="services"><div class="wrap">
+   <h2>What we make</h2>
+-  <p class="lede">Introductory starting prices. Every project gets a custom written quote based on its complexity, scope and production requirements. Two revision rounds are included; 50% to start, 50% on delivery.</p>
++  <p class="lede">Four clear ways to work with Mysho Studio. Scope, deliverables and review milestones are agreed in writing.</p>
+   <div class="offers" id="offers"></div>
+-  <p class="note">Need something else, like a YouTube series, a course or a brand refresh in motion? Tell us in the brief.</p>
++  <p class="note">50% upfront, 50% prior to final unwatermarked master. Invoices via PayPal, Skydo/ACH (USD/EUR/GBP), or UPI/NEFT (India).</p>
+ </div></section>
+ 
++<!-- Add verified client logos and approved testimonials here; keep hidden until real proof is available. -->
++<section class="band" id="client-proof" hidden aria-labelledby="client-proof-heading"><div class="wrap"><h2 id="client-proof-heading">Trusted by / Work with</h2><div id="client-logos"></div><div id="client-testimonials"></div></div></section>
+ <section class="band" id="contact" style="border-top:1px solid var(--line)"><div class="wrap two">
+   <div>
+     <h2>Start a project</h2>
+     <p class="lede">Send a short brief. You'll get a written quote once we've read it.</p>
+     <div class="direct">
+-      <div><a href="mailto:hello@pannagasimha.shop">hello@pannagasimha.shop</a><button class="copy" data-copy="hello@pannagasimha.shop" type="button">Copy email</button></div>
++      <div><span>hello@pannagasimha.shop</span></div>
++      <div><a class="btn blue" data-book href="https://wa.me/917483551996?text=Hi%20Mysho%20Studio%2C%20I%27d%20like%20to%20request%20a%2015-minute%20project%20call.">Request a 15-min call on WhatsApp</a></div>
++      <p class="note" id="booking-note">Request a time and we’ll confirm availability. No automatic booking yet.</p>
+       <div><a href="https://wa.me/917483551996">WhatsApp +91 74835 51996</a><button class="copy" data-copy="+91 74835 51996" type="button">Copy number</button></div>
+     </div>
+   </div>
+-  <form id="brief">
++  <form id="brief" method="post">
++    <p class="note" id="brief-mode">Send your brief through WhatsApp. You’ll review the message there before sending.</p>
+     <div class="row">
+       <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+       <label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+@@ -234,8 +262,9 @@
+     </div>
+     <label>Deadline<input id="f-date" name="deadline" placeholder="For example: launch on 15 February"></label>
+     <label>The brief<textarea id="f-msg" name="message" required placeholder="What's the product, who is it for, and what should viewers do after watching?"></textarea></label>
+-    <button class="btn solid" type="submit" style="justify-self:start;cursor:pointer">Open email draft</button>
+-    <div id="sent" role="status"><span>Your email app should open with the brief filled in. If it didn't, copy this and send it to hello@pannagasimha.shop.</span><pre id="sent-text"></pre><button class="copy" type="button" id="copy-brief">Copy brief</button></div>
++    <button class="btn solid" type="submit" id="brief-submit" style="justify-self:start;cursor:pointer">Continue to WhatsApp</button>
++    <div id="sent" role="status" aria-live="polite"></div>
++    <noscript><p>Use the WhatsApp link or email hello@pannagasimha.shop directly.</p></noscript>
+   </form>
+ </div></section>
+ <section class="band" id="process" style="background:var(--panel)"><div class="wrap">
+@@ -250,29 +279,8 @@
+   </ol>
+ </div></section>
+ 
+-<section class="band" id="toolkit"><div class="wrap kit">
+-  <div>
+-    <h2>Mysho Toolkit for After Effects</h2>
+-    <p class="lede">The plugin we use on our own films. It fixes the small problems that come up on every project, from inside one panel.</p>
+-    <ul class="feat">
+-      <li>Easing, kinetic text and motion transitions as one-click presets</li>
+-      <li>Character tools: auto-rig a cut-out character from a PNG, walk and run cycles, a face rig</li>
+-      <li>Fix-it tools for the jobs you repeat on every project</li>
+-      <li>New presets and features install from inside the panel</li>
+-    </ul>
+-    <div class="btns">
+-      <a class="btn blue gumroad-button" id="buy" href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro" data-gumroad-overlay-checkout="true">Get Toolkit PRO</a>
+-      <a class="btn" href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro">See it on Gumroad</a>
+-    </div>
+-    <p class="note">PRO is a membership billed through Gumroad. Your license key unlocks the full library and settings. Runs in After Effects on Windows.</p>
+-  </div>
+-  <div class="panel" role="img" aria-label="The Mysho Toolkit panel showing ease, text and transition presets">
+-    <div class="bar"><span>Mysho Toolkit</span><span>PRO</span></div>
+-    <div class="tabs"><b>Motion</b><b>Character</b><b>Settings</b></div>
+-    <div class="presets" id="presets"></div>
+-  </div>
+-</div></section>
+ 
++
+ </main>
+ <dialog class="film-dialog" aria-labelledby="player-title">
+   <div class="player-header"><h2 id="player-title"></h2><button class="player-close" type="button" aria-label="Close player" autofocus>Close <span aria-hidden="true">×</span></button></div>
+@@ -280,47 +288,66 @@
+   <p class="player-error" role="status" hidden></p>
+ </dialog>
+ 
+-<footer><div class="wrap"><span>© 2026 Mysho Studio, Hassan, India.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.instagram.com/mysho.studio/">Instagram</a><a href="https://f.io/RMgElgsp">Showreel</a><a href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro">Mysho Toolkit</a></span></div></footer>
++<footer><div class="wrap"><span>© 2026 Mysho Studio, Bengaluru, India.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.instagram.com/mysho.studio/">Instagram</a><a href="https://f.io/RMgElgsp">Showreel</a><a href="https://sihrasimha.gumroad.com/l/mysho-toolkit-pro">Tools: Mysho Toolkit</a></span></div></footer>
+ <section class="ls-wordmark" aria-label="Mysho Studio"><p><span class="word-my">my</span><span class="word-sho">sho</span><span class="word-domain"><i>.</i>studio</span></p><a href="#lens">Replay the opening</a></section>
+ 
++<script src="js/contact-config.js"></script>
+ <script>
+ {
+-  // Packages: introductory starting prices, approved by the founder on 26 Nov 2026 (Notion Decision Log). Custom quote per project.
+   const OFFERS = [
+-    {name:"Product Motion", price:"$750", unit:"", items:["15 to 30 s of product or UI motion","One master and one social cut-down","Two revision rounds"]},
+-    {name:"Product Story", price:"$1,500", unit:"", items:["45 to 75 s story-led product film","Script support, style frames, sound design","16:9, 9:16 and 4:5 versions"]},
+-    {name:"Flagship Campaign", price:"$3,000", unit:"", items:["60 to 90 s hero launch film","4 to 6 cut-downs for every channel","Full sound design and colour"]},
+-    {name:"Agency Partnership", price:"$2,000", unit:"/month", items:["Overflow editing and motion for agencies","A fixed monthly block of hours","Your brand rules, our pipeline"]}
++    {name:"Motion Pilot",price:"$850",unit:"",items:["10–15s hero UI/product loop OR 3 style frames + 5s motion proof","1 revision round; 7-day delivery","100% credited toward a full film if upgraded within 14 days."]},
++    {name:"Launch Film",price:"$2,800",unit:"",items:["45–60s story-led SaaS/product film","Script support, storyboard, style frames, AE animation, custom sound design","16:9 + 9:16; 2 revision rounds."]},
++    {name:"Flagship Campaign",price:"$4,800",unit:"",items:["60–90s hero launch film + 4 channel cut-downs","Full sound mix & colour","2–3 revision rounds."]},
++    {name:"Agency / SaaS Partner",price:"$3,000",unit:"/month",items:["3-month minimum; dedicated monthly motion queue","Clean AE files","Async Slack/Frame.io."]}
+   ];
+-  document.getElementById('offers').innerHTML = OFFERS.map(o =>
+-    `<div class="offer"><h3>${o.name}</h3><div class="price">from ${o.price}<small>${o.unit}</small></div><ul>${o.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+-  const sel = document.getElementById('f-type');
+-  sel.innerHTML = OFFERS.map(o=>`<option>${o.name}</option>`).join('') + '<option>Something else</option>';
+-
+-  // Toolkit panel previews: three ease curves and three text/transition chips.
+-  const curves = [["Ease out","M4 40 C 20 4, 40 4, 96 4"],["Overshoot","M4 40 C 30 -10, 60 10, 96 4"],["Snap","M4 40 L 30 40 C 40 4, 60 4, 96 4"],["Type on","M4 30 h14 m6 0 h18 m6 0 h22"],["Wipe","M4 40 L 96 4"],["Bounce in","M4 40 C 30 0, 45 18, 60 8 S 80 6, 96 4"]];
+-  document.getElementById('presets').innerHTML = curves.map(c =>
+-    `<div class="pre"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="${c[1]}" fill="none" stroke="#5b80ff" stroke-width="3" stroke-linecap="round"/></svg>${c[0]}</div>`).join('');
+-
+-  // Copy buttons
+-  const copy = async (btn, text) => { try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch(e) { btn.textContent = 'Select and copy'; } };
+-  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b, b.dataset.copy)));
+-
+-  // Brief form: composes an email; nothing is stored or sent by the page itself.
+-  const form = document.getElementById('brief'), out = document.getElementById('sent'), outText = document.getElementById('sent-text');
+-  form.addEventListener('submit', ev => { ev.preventDefault();
+-    const v = id => document.getElementById(id).value.trim();
+-    const body = `Name: ${v('f-name')}\nEmail: ${v('f-email')}\nCompany: ${v('f-co')}\nNeed: ${v('f-type')}\nDeadline: ${v('f-date')}\n\n${v('f-msg')}`;
+-    outText.textContent = body; out.style.display = 'block';
+-    location.href = `mailto:hello@pannagasimha.shop?subject=${encodeURIComponent('Project brief: ' + (v('f-co') || v('f-name')))}&body=${encodeURIComponent(body)}`; });
+-  document.getElementById('copy-brief').addEventListener('click', e => copy(e.currentTarget, outText.textContent));
++  const offers=document.getElementById("offers");
++  const sel=document.getElementById("f-type");
++  for(const o of OFFERS){
++    const card=document.createElement("div");card.className="offer";
++    const title=document.createElement("h3");title.textContent=o.name;
++    const price=document.createElement("div");price.className="price";price.textContent=o.price;
++    const unit=document.createElement("small");unit.textContent=o.unit;price.append(unit);
++    const list=document.createElement("ul");for(const item of o.items){const li=document.createElement("li");li.textContent=item;list.append(li);}
++    card.append(title,price,list);offers.append(card);
++    sel.add(new Option(o.name,o.name));
++  }
++  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied";}catch{b.textContent="Select and copy";}}));
++  const config=window.MYSHO_CONTACT||{};
++  const httpsUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"?u:null;}catch{return null;}};
++  const booking=httpsUrl(config.bookingUrl);
++  const endpoint=httpsUrl(config.formEndpoint);
++  const form=document.getElementById("brief"),out=document.getElementById("sent"),submit=document.getElementById("brief-submit");
++  const bookingNote=document.getElementById("booking-note");
++  if(booking && /(^|\.)cal\.com$/.test(booking.hostname)){
++    document.querySelectorAll("[data-book]").forEach(a=>{a.href=booking.href;a.textContent="Book a 15-min call";});
++    bookingNote.textContent="Choose an available time in our booking calendar.";
++  }
++  const enabled=endpoint&&endpoint.hostname==="formspree.io"&&/^\/f\/[a-z0-9]+$/i.test(endpoint.pathname);
++  if(enabled){form.action=endpoint.href;submit.textContent="Send brief";document.getElementById("brief-mode").textContent="Send your project details securely through our contact form.";}
++  const show=msg=>{out.textContent=msg;out.style.display="block";};
++  form.addEventListener("submit",async ev=>{
++    ev.preventDefault();if(!form.reportValidity())return;
++    const data=new FormData(form);
++    if(!enabled){
++      const brief=["Mysho Studio project brief",...Array.from(data.entries(),([key,value])=>key+": "+String(value))].join("\n");
++      show("WhatsApp will open so you can review and send your brief. It has not been sent yet.");
++      window.location.assign("https://wa.me/917483551996?text="+encodeURIComponent(brief));return;
++    }
++    submit.disabled=true;submit.setAttribute("aria-busy","true");
++    try{
++      const response=await fetch(endpoint.href,{method:"POST",body:data,headers:{Accept:"application/json"}});
++      if(!response.ok)throw new Error("Submission failed");
++      show("Thank you. Your brief was submitted successfully.");form.reset();
++    }catch{show("We couldn't submit your brief. Your details are still here. Please retry or use the WhatsApp link.");}
++    finally{submit.disabled=false;submit.removeAttribute("aria-busy");}
++  });
+ }
+ </script>
+ <script src="media/manifest.js"></script>
+ <script src="media/cue-bytes.js"></script>
+ <script src="js/vendor/gsap.min.js"></script>
+-<script src="js/lens.js?v=monitor-play"></script>
+-<script src="js/site.js"></script>
++<script src="js/lens.js?v=conversion-1"></script>
++<script src="js/site.js?v=conversion-1"></script>
+ <script src="js/every-frame.js" defer></script>
+ <script src="js/atmos.js?v=art-1"></script>
+ </body>
+diff --git a/js/lens.js b/js/lens.js
+--- a/js/lens.js
++++ b/js/lens.js
+@@ -402,17 +402,22 @@
+ 
+   /* ---------- the monitor clip: plays from Shot 1 through the pullback, falls back to the still ---------- */
+   let clipOK = false, clipFailed = false, clipTimer = null, clipRequested = false;
+-  let watching = false, videoFrameRequest = null;
++  let watching = false, videoFrameRequest = null, triedMaster = false;
+   const playbackButton = $(".ls-monitor-play", stage);
+   const sourceState = $(".ls-source-state", stage);
+   const edit = $(".ls-edit", stage);
+   video.src = M.monitorClip.src; video.preload = "metadata"; video.playsInline = true; video.muted = true;
+   const failClip = why => {
+     if (clipFailed) return;
++    clearTimeout(clipTimer); clipTimer = null;
++    if (!triedMaster) {
++      triedMaster = true; clipOK = false;
++      video.src = M.screening.promise.video; video.preload = "auto"; video.load();
++      return;
++    }
+     clipFailed = true;
+-    clearTimeout(clipTimer);
+     dbg.media.clip = "failed: " + why;
+-    note.textContent = "Trailer preview unavailable. Showing the still frame.";
++    note.textContent = "Watch the full trailer in the player below.";
+     clipState(tl.time());
+     video.pause();
+     gsap.set(video, { opacity: 0 });
+@@ -421,7 +426,7 @@
+   };
+   video.addEventListener("error", () => failClip("error"));
+   video.addEventListener("loadeddata", () => { clipOK = true; clearTimeout(clipTimer); dbg.media.clip = "ok"; });
+-  const armClipTimeout = () => { if (!clipOK && !clipFailed && !clipTimer) clipTimer = setTimeout(() => failClip("timeout"), M.clipTimeout || 6000); };
++  const armClipTimeout = () => { if (!clipOK && !clipFailed && !clipTimer) clipTimer = setTimeout(() => { clipTimer = null; if (!clipOK) { note.textContent = "Watch the full trailer in the player below."; clipState(tl.time()); } }, 15000); };
+   function clipState(t) {
+     if (t >= L.shot1 - 1 && !clipOK && !clipFailed && !clipRequested) {
+       clipRequested = true;
+@@ -431,7 +436,8 @@
+     }
+     const shouldPlay = t >= L.handover && scrollY < sceneTop + scrollRange + stage.clientHeight && !document.hidden;
+     const output = shouldPlay && t > outputStart;
+-    playbackButton.hidden = !output || !clipOK || clipFailed;
++    playbackButton.hidden = !output;
++    if (!clipOK || clipFailed) playbackButton.textContent = "Watch trailer";
+     edit.setAttribute("aria-hidden", String(playbackButton.hidden));
+     sourceState.hidden = !playbackButton.hidden;
+     note.style.display = shouldPlay && clipFailed ? "block" : "none";
+@@ -477,6 +483,7 @@
+     videoFrameRequest = video.requestVideoFrameCallback(showPlaybackFrame);
+   };
+   playbackButton.addEventListener("click", () => {
++    if (!clipOK || clipFailed) { document.querySelector(".promise-cover")?.click(); return; }
+     if (!video.paused) { video.pause(); return; }
+     if (!watching || video.ended) video.currentTime = 0;
+     watching = true;
+diff --git a/js/site.js b/js/site.js
+--- a/js/site.js
++++ b/js/site.js
+@@ -9,6 +9,7 @@
+   let opener;
+ 
+   function openFilm(film, trigger) {
++    if (!film || !film.video) return;
+     if (!dialog.showModal) {
+       location.href = film.video;
+       return;
+@@ -20,7 +21,7 @@
+     player.src = film.video;
+     dialog.showModal();
+     document.documentElement.classList.add('screening-open');
+-    player.play().catch(() => {});
++    player.play().catch(() => { /* native controls remain available */ });
+   }
+ 
+   close.addEventListener('click', () => dialog.close());
+@@ -39,12 +40,14 @@
+   });
+   player.addEventListener('error', () => {
+     if (!dialog.open) return;
+-    status.textContent = 'The film couldn’t load. Close the player and try again.';
++    status.replaceChildren(document.createTextNode('Playback failed. '));
++    const link = document.createElement('a'); link.href = player.currentSrc || player.src;
++    link.textContent = 'Open video directly'; link.target = '_blank'; link.rel = 'noopener noreferrer'; status.append(link);
+     status.hidden = false;
+   });
+ 
+   document.querySelectorAll('[data-film]').forEach(button => {
+-    button.addEventListener('click', () => openFilm(media.screening[button.dataset.film], button));
++    button.addEventListener('click', event => { const film = media.screening[button.dataset.film]; if (!film?.video) return; event.preventDefault(); openFilm(film, button); });
+   });
+ 
+   media.projects.forEach(project => {
+@@ -85,6 +88,7 @@
+     }
+ 
+     caption.append(type, title, description);
++    if (project.title === 'How to Fix PRIME') { const credit = document.createElement('details'); credit.className = 'project-credit'; const summary = document.createElement('summary'); summary.textContent = 'Project credits'; const note = document.createElement('small'); note.textContent = 'Independent editorial project; not commissioned by or affiliated with PRIME.'; credit.append(summary, note); caption.append(credit); }
+     if (!project.video) caption.append(action);
+     card.append(caption);
+     gallery.append(card);
+diff --git a/js/contact-config.js b/js/contact-config.js
+new file mode 100644
+--- /dev/null
++++ b/js/contact-config.js
+@@ -0,0 +1,2 @@
++/* Public configuration: only insert verified public URLs. No API keys or secrets. */
++window.MYSHO_CONTACT = Object.freeze({formEndpoint:"",bookingUrl:""});
