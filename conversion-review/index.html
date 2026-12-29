@@ -127,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .conversion-hero h1{max-width:19ch;font-size:clamp(34px,4.7vw,65px);line-height:1.04}
 .conversion-cover{display:block;aspect-ratio:16/9;overflow:hidden;text-decoration:none}
 .conversion-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.conversion-email{margin-top:16px;overflow-wrap:anywhere}
+.conversion-email{margin-top:16px;overflow-wrap:anywhere}.offer-enquiry{margin-top:auto;align-self:flex-start}.offer .price{white-space:normal}#brief-submit:disabled{opacity:.65;cursor:not-allowed}
 .project-credit{font-size:12px;color:var(--soft);margin-top:8px}
 .project-credit summary{cursor:pointer}
 #client-proof[hidden]{display:none!important}
@@ -180,8 +180,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="conversion-kicker">MYSHO.STUDIO / BENGALURU, INDIA</p>
   <div class="conversion-grid"><div><h1 id="studio-headline">Launch films &amp; motion design for AI, SaaS &amp; ambitious brands.</h1>
   <p class="lede">Story, UI animation, sound design, and editing—one studio, async-friendly across US, UK, EU &amp; India.</p>
-  <div class="btns"><a class="btn blue" data-book href="#contact">Request a 15-min call</a><a class="btn" data-film="reel" href="media/studio-reel.mp4">Watch showreel</a></div>
-  <p class="conversion-email">hello@pannagasimha.shop</p></div>
+  <div class="btns"><a class="btn blue" data-book href="#contact">Request a 15-min call</a><a class="btn" data-film="reel" href="media/studio-reel.mp4">Watch showreel</a><a class="btn" href="#services">View packages</a></div>
+  <p class="conversion-email">hello@pannagasimha.shop · <a href="/hire/">Hiring portfolio ↗</a></p></div>
   <a class="film-cover conversion-cover" data-film="reel" href="media/studio-reel.mp4" aria-label="Watch studio showreel"><img src="media/studio-reel.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"><span class="film-play">Watch showreel ▶</span></a></div>
   <a class="conversion-story" href="#lens">Replay the Promise storyboard ↑</a>
 </div></header>
@@ -237,6 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <h2>What we make</h2>
   <p class="lede">Four clear ways to work with Mysho Studio. Scope, deliverables and review milestones are agreed in writing.</p>
   <div class="offers" id="offers"></div>
+  <p class="note">Not sure which package fits? Share your product, audience and launch date. We’ll recommend a scope before you commit.</p>
   <p class="note">50% upfront, 50% prior to final unwatermarked master. Invoices via PayPal, Skydo/ACH (USD/EUR/GBP), or UPI/NEFT (India).</p>
 </div></section>
 
@@ -245,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="contact" style="border-top:1px solid var(--line)"><div class="wrap two">
   <div>
     <h2>Start a project</h2>
-    <p class="lede">Send a short brief. You'll get a written quote once we've read it.</p>
+    <p class="lede">Tell us what you’re launching, who it’s for and when it needs to go live. We’ll confirm fit, scope, deliverables and a written quote before production.</p>
     <div class="direct">
       <div><span>hello@pannagasimha.shop</span></div>
       <div><a class="btn blue" data-book href="https://wa.me/917483551996?text=Hi%20Mysho%20Studio%2C%20I%27d%20like%20to%20request%20a%2015-minute%20project%20call.">Request a 15-min call on WhatsApp</a></div>
@@ -256,16 +257,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <form id="brief" method="post">
     <p class="note" id="brief-mode">Send your brief through WhatsApp. You’ll review the message there before sending.</p>
     <div class="row">
-      <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
-      <label>Work email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label>Your name<input id="f-name" name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Work email<input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email"></label>
     </div>
     <div class="row">
-      <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
+      <label>Company<input id="f-co" name="company" maxlength="160" autocomplete="organization"></label>
       <label>What you need<select id="f-type" name="type"></select></label>
     </div>
-    <label>Deadline<input id="f-date" name="deadline" placeholder="For example: launch on 15 February"></label>
-    <label>The brief<textarea id="f-msg" name="message" required placeholder="What's the product, who is it for, and what should viewers do after watching?"></textarea></label>
-    <button class="btn solid" type="submit" id="brief-submit" style="justify-self:start;cursor:pointer">Continue to WhatsApp</button>
+    <div class="row"><label>Deadline<input id="f-date" name="deadline" maxlength="120" placeholder="For example: launch on 15 February"></label><label>Project budget<select name="budget"><option value="">Not decided yet</option><option>$850–$2,799</option><option>$2,800–$4,799</option><option>$4,800+</option><option>Monthly partnership</option><option>Other / discuss</option></select></label></div>
+    <label>The brief<textarea id="f-msg" name="message" required maxlength="1500" placeholder="What's the product, who is it for, and what should viewers do after watching?"></textarea></label>
+    <p class="note">Your details are used to discuss your enquiry. Please don’t include confidential material in this form.</p><button class="btn solid" type="submit" id="brief-submit" disabled style="justify-self:start;cursor:pointer">Continue to WhatsApp</button>
     <div id="sent" role="status" aria-live="polite"></div>
     <noscript><p>Use the WhatsApp link or email hello@pannagasimha.shop directly.</p></noscript>
   </form>
@@ -311,7 +312,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     const price=document.createElement("div");price.className="price";price.textContent=o.price;
     const unit=document.createElement("small");unit.textContent=o.unit;price.append(unit);
     const list=document.createElement("ul");for(const item of o.items){const li=document.createElement("li");li.textContent=item;list.append(li);}
-    card.append(title,price,list);offers.append(card);
+    const enquire=document.createElement("a");enquire.className="btn solid offer-enquiry";enquire.href="#contact";enquire.textContent="Enquire about this";enquire.addEventListener("click",()=>{sel.value=o.name;});
+    card.append(title,price,list,enquire);offers.append(card);
     sel.add(new Option(o.name,o.name));
   }
   document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied";}catch{b.textContent="Select and copy";}}));
@@ -327,6 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   }
   const enabled=endpoint&&endpoint.hostname==="formspree.io"&&/^\/f\/[a-z0-9]+$/i.test(endpoint.pathname);
   if(enabled){form.action=endpoint.href;submit.textContent="Send brief";document.getElementById("brief-mode").textContent="Send your project details securely through our contact form.";}
+  submit.disabled=false;
   const show=msg=>{out.textContent=msg;out.style.display="block";};
   form.addEventListener("submit",async ev=>{
     ev.preventDefault();if(!form.reportValidity())return;
