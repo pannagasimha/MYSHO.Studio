@@ -43,6 +43,7 @@
     status.replaceChildren(document.createTextNode('Playback failed. '));
     const link = document.createElement('a'); link.href = player.currentSrc || player.src;
     link.textContent = 'Open video directly'; link.target = '_blank'; link.rel = 'noopener noreferrer'; status.append(link);
+    if (title.textContent === media.screening.reel.title) { const external = document.createElement('a'); external.href = 'https://f.io/RMgElgsp'; external.textContent = 'Watch on Frame.io'; external.target = '_blank'; external.rel = 'noopener noreferrer'; status.append(document.createTextNode(' · '), external); }
     status.hidden = false;
   });
 
