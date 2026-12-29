@@ -133,20 +133,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 #client-proof[hidden]{display:none!important}
 #sent{overflow-wrap:anywhere}
 @media(max-width:760px){.conversion-grid{grid-template-columns:minmax(0,1fr)}.conversion-hero h1{font-size:clamp(32px,7.5vw,48px)}}
+.hire-shortcut{position:absolute;z-index:21;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));padding:10px 14px;border:1px solid #f3efe6a6;border-radius:999px;background:#050608d9;color:#f3efe6;font:600 13px/1.4 var(--wide,system-ui);text-decoration:none;pointer-events:auto}.hire-shortcut:hover,.hire-shortcut:focus-visible{background:#f3efe6;color:#050608}.hire-shortcut:focus-visible{outline:2px solid #ff6a4c;outline-offset:3px}
+@media(max-width:600px){.hire-shortcut{font-size:12px;padding:9px 12px}.studio-nav .wrap>div{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header class="conversion-hero" aria-labelledby="studio-headline"><div class="wrap">
-  <p class="conversion-kicker">MYSHO.STUDIO / BENGALURU, INDIA</p>
-  <div class="conversion-grid"><div><h1 id="studio-headline">Launch films &amp; motion design for AI, SaaS &amp; ambitious brands.</h1>
-  <p class="lede">Story, UI animation, sound design, and editing—one studio, async-friendly across US, UK, EU &amp; India.</p>
-  <div class="btns"><a class="btn blue" data-book href="#contact">Book a 15-min call</a><a class="btn" data-film="reel" href="media/studio-reel.mp4">Watch 45s showreel</a></div>
-  <p class="conversion-email">hello@pannagasimha.shop</p></div>
-  <a class="film-cover conversion-cover" data-film="reel" href="media/studio-reel.mp4" aria-label="Watch studio showreel"><img src="media/studio-reel.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"><span class="film-play">Watch showreel ▶</span></a></div>
-  <a class="conversion-story" href="#lens">Explore the Promise storyboard ↓</a>
-</div></header>
 <section id="lens" class="lens-scene" aria-label="Mysho Studio opening sequence">
   <a class="ls-skip" href="#work">Skip the intro</a>
+  <a class="hire-shortcut" href="/hire/">View work / Hire Simhadri <span aria-hidden="true">↗</span></a>
   <div class="lens-stage">
     <div class="ls-layer ls-cam"><button class="ls-enter" type="button">Enter the lens</button></div>
     <div class="ls-layer ls-dark"></div>
@@ -179,9 +173,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <nav class="studio-nav" aria-label="Portfolio">
   <div class="wrap">
     <a class="studio-name" href="#work">mysho<span>.</span>studio</a>
-    <div><a href="#selected">Work</a><a href="#studio">Studio</a><a href="#services">Pricing</a><a class="nav-brief" href="#contact">Start a project</a></div>
+    <div><a href="#selected">Work</a><a href="/hire/">Hiring portfolio</a><a href="#studio">Studio</a><a href="#services">Pricing</a><a class="nav-brief" href="#contact">Start a project</a></div>
   </div>
 </nav>
+<header class="conversion-hero" aria-labelledby="studio-headline"><div class="wrap">
+  <p class="conversion-kicker">MYSHO.STUDIO / BENGALURU, INDIA</p>
+  <div class="conversion-grid"><div><h1 id="studio-headline">Launch films &amp; motion design for AI, SaaS &amp; ambitious brands.</h1>
+  <p class="lede">Story, UI animation, sound design, and editing—one studio, async-friendly across US, UK, EU &amp; India.</p>
+  <div class="btns"><a class="btn blue" data-book href="#contact">Request a 15-min call</a><a class="btn" data-film="reel" href="media/studio-reel.mp4">Watch showreel</a></div>
+  <p class="conversion-email">hello@pannagasimha.shop</p></div>
+  <a class="film-cover conversion-cover" data-film="reel" href="media/studio-reel.mp4" aria-label="Watch studio showreel"><img src="media/studio-reel.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"><span class="film-play">Watch showreel ▶</span></a></div>
+  <a class="conversion-story" href="#lens">Replay the Promise storyboard ↑</a>
+</div></header>
 <section class="band screening" id="work" tabindex="-1"><div class="wrap">
   <div class="screening-heading">
     <div><p>Animated short · Trailer</p><h2>Promise</h2></div>
@@ -221,7 +224,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="studio"><div class="wrap two">
   <div>
     <h2>The studio</h2>
-    <p class="lede">Mysho Studio is led by Simhadri, an editor and motion designer based in Bengaluru, India.</p>
+    <p class="lede">Mysho Studio is led by Simhadri R S (Pannaga Simha), a video editor and motion designer based in Bengaluru, India.</p><p class="note"><a href="/hire/">Hiring portfolio: selected films, skills and direct contact ↗</a></p>
   </div>
   <div>
     <p>Direction, editing, motion design and sound design happen in one place, so the story, the timing and the mix are decided together. Every film passes the same quality review before it reaches you: story, typography, animation, sound, accessibility and exact delivery specs.</p>
