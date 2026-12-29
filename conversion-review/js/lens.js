@@ -425,7 +425,7 @@
     video.load();
   };
   video.addEventListener("error", () => failClip("error"));
-  video.addEventListener("loadeddata", () => { clipOK = true; clearTimeout(clipTimer); dbg.media.clip = "ok"; });
+  video.addEventListener("loadeddata", () => { clipOK = true; clearTimeout(clipTimer); clipTimer = null; dbg.media.clip = "ok"; });
   const armClipTimeout = () => { if (!clipOK && !clipFailed && !clipTimer) clipTimer = setTimeout(() => { clipTimer = null; if (!clipOK) { note.textContent = "Watch the full trailer in the player below."; clipState(tl.time()); } }, 15000); };
   function clipState(t) {
     if (t >= L.shot1 - 1 && !clipOK && !clipFailed && !clipRequested) {
@@ -487,7 +487,7 @@
     if (!video.paused) { video.pause(); return; }
     if (!watching || video.ended) video.currentTime = 0;
     watching = true;
-    video.play().catch(() => { watching = false; clipState(tl.time()); });
+    video.play().catch(() => { watching = false; clipState(tl.time()); document.querySelector(".promise-cover")?.click(); });
   });
   video.addEventListener("playing", () => {
     playbackButton.textContent = "Pause trailer";
