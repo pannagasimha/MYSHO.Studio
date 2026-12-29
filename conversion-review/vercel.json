@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node snapshot.mjs",
+  "installCommand": "",
+  "outputDirectory": "dist",
+  "framework": null
+}
