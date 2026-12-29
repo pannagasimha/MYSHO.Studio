@@ -7,7 +7,8 @@ const local=['index.html','hire/index.html','js/lens.js','js/site.js','js/contac
 function enqueue(ref){const u=new URL(ref.replace(/^(?:\.\.?\/)+/,''),origin);if(u.origin!==origin.origin||seen.has(u.pathname))return;seen.add(u.pathname);queue.push(u)}
 function scan(s){for(const m of s.matchAll(assetPattern))enqueue(m[1])}
 async function put(path,bytes){const target=join(output,path);await mkdir(dirname(target),{recursive:true});await writeFile(target,bytes)}
-for(const path of local){const s=await readFile(path,'utf8');seen.add('/'+path);await put(path,s);scan(s)}
+for(const path of local)seen.add('/'+path);
+for(const path of local){const s=await readFile(path,'utf8');await put(path,s);scan(s)}
 for(const folder of ['board','board_pencil'])for(let i=1;i<=24;i++)enqueue('media/promise-2k/'+folder+'/p'+String(i).padStart(2,'0')+'.jpg');
 async function copy(u){let response;
  for(let i=0;i<3;i++){try{response=await fetch(u,{signal:AbortSignal.timeout(90000)});if(response.ok)break;}catch{}}
